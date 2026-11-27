@@ -23,32 +23,56 @@
           "msg": "今日次数已用完"
         }
       }
+    },
+    {
+      "date": "2026-11-28",
+      "time": "00:03:16",
+      "total": 105,
+      "balance": 915,
+      "needLogin": false,
+      "steps": {
+        "checkIn": {
+          "ok": true,
+          "points": 25,
+          "msg": "登入成功"
+        },
+        "share": {
+          "ok": true,
+          "points": 50,
+          "msg": "分享成功"
+        },
+        "browse": {
+          "ok": true,
+          "points": 30,
+          "msg": "领取成功"
+        }
+      }
     }
   ],
   "latest": {
-    "date": "2026-11-27",
-    "time": "22:10:53",
-    "total": 0,
-    "balance": 810,
+    "date": "2026-11-28",
+    "time": "00:03:16",
+    "total": 105,
+    "balance": 915,
     "needLogin": false,
     "steps": {
       "checkIn": {
         "ok": true,
-        "points": 0,
-        "msg": "今日已登入"
+        "points": 25,
+        "msg": "登入成功"
       },
       "share": {
         "ok": true,
-        "points": 0,
-        "msg": "今日已分享"
+        "points": 50,
+        "msg": "分享成功"
       },
       "browse": {
         "ok": true,
-        "points": 0,
-        "msg": "今日次数已用完"
+        "points": 30,
+        "msg": "领取成功"
       }
     }
   },
   "tokenExp": 1796342253,
-  "updatedAt": "2026-11-27T14:10:53.574Z"
+  "updatedAt": "2026-11-27T16:03:17.025Z"
 }

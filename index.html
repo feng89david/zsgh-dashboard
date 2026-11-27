@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中山工会积分面板</title>
+<style>
+  :root{
+    --bg:#f4f6f9; --card:#ffffff; --ink:#1f2d3d; --sub:#7a8aa0;
+    --line:#e6ecf2; --green:#16a34a; --red:#dc2626; --blue:#2563eb;
+    --amber:#d97706; --shadow:0 2px 10px rgba(31,45,61,.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);padding:24px}
+  .wrap{max-width:960px;margin:0 auto}
+  h1{font-size:22px;margin-bottom:4px}
+  .sub{color:var(--sub);font-size:13px;margin-bottom:20px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px}
+  .card{background:var(--card);border-radius:14px;box-shadow:var(--shadow);padding:18px}
+  .metric .label{color:var(--sub);font-size:13px;margin-bottom:8px}
+  .metric .value{font-size:28px;font-weight:700}
+  .metric .value small{font-size:13px;color:var(--sub);font-weight:400;margin-left:4px}
+  .row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+  .row:last-child{border-bottom:none}
+  .step-name{font-size:14px}
+  .step-msg{color:var(--sub);font-size:12px;margin-top:2px}
+  .badge{font-size:12px;padding:3px 10px;border-radius:999px;white-space:nowrap}
+  .badge.ok{background:#e8f7ee;color:var(--green)}
+  .badge.fail{background:#fdeaea;color:var(--red)}
+  .token-box{margin-top:6px;font-size:13px}
+  .token-box .exp{color:var(--amber);font-weight:600}
+  .chart-card{margin-top:16px}
+  .chart-card h2{font-size:15px;margin-bottom:12px}
+  canvas{width:100%;height:220px}
+  .hint{color:var(--sub);font-size:12px;margin-top:10px}
+  .bar-chart{display:flex;align-items:flex-end;gap:14px;height:180px;margin-top:10px}
+  .bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px}
+  .bar .col{width:60%;background:var(--blue);border-radius:8px 8px 0 0;min-height:4px;position:relative}
+  .bar .col.zero{background:#cbd5e1}
+  .bar .bv{font-size:12px;font-weight:600}
+  .bar .bd{font-size:11px;color:var(--sub)}
+  @media(max-width:680px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>中山工会积分面板</h1>
+  <div class="sub" id="updated">本地 HTML 单文件 · 读取同目录 records.json</div>
+
+  <div class="grid">
+    <div class="card metric">
+      <div class="label">当前积分余额</div>
+      <div class="value" id="balance">--<small>分</small></div>
+    </div>
+    <div class="card metric">
+      <div class="label">今日获得积分</div>
+      <div class="value" id="todayTotal">--<small>分</small></div>
+    </div>
+    <div class="card metric">
+      <div class="label">最近运行时间</div>
+      <div class="value" id="runTime" style="font-size:18px">--</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <div>
+        <div class="step-name">每日登入签到</div>
+        <div class="step-msg" id="msgCheckIn">--</div>
+      </div>
+      <span class="badge" id="badgeCheckIn">--</span>
+    </div>
+    <div class="row">
+      <div>
+        <div class="step-name">每日分享</div>
+        <div class="step-msg" id="msgShare">--</div>
+      </div>
+      <span class="badge" id="badgeShare">--</span>
+    </div>
+    <div class="row">
+      <div>
+        <div class="step-name">资讯浏览（3 次）</div>
+        <div class="step-msg" id="msgBrowse">--</div>
+      </div>
+      <span class="badge" id="badgeBrowse">--</span>
+    </div>
+  </div>
+
+  <div class="card chart-card">
+    <h2>近 7 日积分趋势</h2>
+    <div class="bar-chart" id="chart"></div>
+    <div class="hint">每日任务完成后，当日记录会自动写入 records.json，刷新本页面即可看到最新数据。</div>
+  </div>
+
+  <div class="card token-box">
+    <div>Token 有效期：<span class="exp" id="tokenExp">--</span></div>
+    <div class="hint" id="tokenHint">过期后需打开中山工会小程序重新登录，替换 token.json 中的 token。</div>
+  </div>
+</div>
+
+<script>
+// records.json 由脚本同目录生成；线上站点读取 dashboard-data.json，本地服务回退 /api/data。
+async function load(){
+  let records = [];
+  let tokenExp = null;
+  const dataUrl = 'dashboard-data.json';
+  try{
+    const r = await fetch('/api/data', {cache:'no-store'});
+    if(r.ok){
+      const data = await r.json();
+      records = data.records || [];
+      tokenExp = data.tokenExp;
+    } else {
+      const r2 = await fetch(dataUrl, {cache:'no-store'});
+      if(r2.ok){
+        const d = await r2.json();
+        records = d.records || [];
+        tokenExp = d.tokenExp;
+      }
+    }
+  }catch(e){
+    try{
+      const r2 = await fetch(dataUrl, {cache:'no-store'});
+      if(r2.ok){
+        const d = await r2.json();
+        records = d.records || [];
+        tokenExp = d.tokenExp;
+      }
+    }catch(_){}
+  }
+  records = Array.isArray(records) ? records : [];
+  const latest = records[records.length-1];
+  if(latest){
+    document.getElementById('balance').innerHTML = latest.balance + '<small>分</small>';
+    document.getElementById('todayTotal').innerHTML = latest.total + '<small>分</small>';
+    document.getElementById('runTime').textContent = latest.date + ' ' + latest.time;
+    setStep('CheckIn', latest.steps.checkIn);
+    setStep('Share', latest.steps.share);
+    setStep('Browse', latest.steps.browse);
+  }
+  const recent = records.slice(-7);
+  const chart = document.getElementById('chart');
+  chart.innerHTML = '';
+  recent.forEach(rec=>{
+    const bar = document.createElement('div'); bar.className='bar';
+    const col = document.createElement('div');
+    col.className = 'col' + (rec.total===0?' zero':'');
+    col.style.height = Math.max(rec.total, 4) + 'px';
+    const bv = document.createElement('div'); bv.className='bv'; bv.textContent = '+'+rec.total;
+    const bd = document.createElement('div'); bd.className='bd'; bd.textContent = rec.date.slice(5);
+    bar.appendChild(col); bar.appendChild(bv); bar.appendChild(bd);
+    chart.appendChild(bar);
+  });
+  if(tokenExp){
+    document.getElementById('tokenExp').textContent = new Date(tokenExp*1000).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai'});
+  }
+}
+function setStep(key, step){
+  if(!step) return;
+  document.getElementById('msg'+key).textContent = step.msg || '';
+  const badge = document.getElementById('badge'+key);
+  badge.textContent = step.ok ? '完成' : '失败';
+  badge.className = 'badge ' + (step.ok ? 'ok' : 'fail');
+}
+load();
+</script>
+</body>
+</html>

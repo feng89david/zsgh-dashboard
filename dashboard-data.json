@@ -1,0 +1,54 @@
+{
+  "records": [
+    {
+      "date": "2026-11-27",
+      "time": "22:10:53",
+      "total": 0,
+      "balance": 810,
+      "needLogin": false,
+      "steps": {
+        "checkIn": {
+          "ok": true,
+          "points": 0,
+          "msg": "今日已登入"
+        },
+        "share": {
+          "ok": true,
+          "points": 0,
+          "msg": "今日已分享"
+        },
+        "browse": {
+          "ok": true,
+          "points": 0,
+          "msg": "今日次数已用完"
+        }
+      }
+    }
+  ],
+  "latest": {
+    "date": "2026-11-27",
+    "time": "22:10:53",
+    "total": 0,
+    "balance": 810,
+    "needLogin": false,
+    "steps": {
+      "checkIn": {
+        "ok": true,
+        "points": 0,
+        "msg": "今日已登入"
+      },
+      "share": {
+        "ok": true,
+        "points": 0,
+        "msg": "今日已分享"
+      },
+      "browse": {
+        "ok": true,
+        "points": 0,
+        "msg": "今日次数已用完"
+      }
+    }
+  },
+  "tokenExp": 1796342253,
+  "updatedAt": "2026-11-27T14:10:53.574Z"
+}

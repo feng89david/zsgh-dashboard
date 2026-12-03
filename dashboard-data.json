@@ -167,13 +167,37 @@
           "msg": "领取成功"
         }
       }
+    },
+    {
+      "date": "2026-12-04",
+      "time": "00:03:39",
+      "total": 105,
+      "balance": 1555,
+      "needLogin": false,
+      "steps": {
+        "checkIn": {
+          "ok": true,
+          "points": 25,
+          "msg": "登入成功"
+        },
+        "share": {
+          "ok": true,
+          "points": 50,
+          "msg": "分享成功"
+        },
+        "browse": {
+          "ok": true,
+          "points": 30,
+          "msg": "领取成功"
+        }
+      }
     }
   ],
   "latest": {
-    "date": "2026-12-03",
-    "time": "00:03:32",
+    "date": "2026-12-04",
+    "time": "00:03:39",
     "total": 105,
-    "balance": 1450,
+    "balance": 1555,
     "needLogin": false,
     "steps": {
       "checkIn": {
@@ -194,5 +218,5 @@
     }
   },
   "tokenExp": 1796342253,
-  "updatedAt": "2026-12-02T16:03:32.569Z"
+  "updatedAt": "2026-12-03T16:03:39.790Z"
 }

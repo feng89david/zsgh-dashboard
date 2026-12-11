@@ -338,53 +338,53 @@
     },
     {
       "date": "2026-12-11",
-      "time": "09:55:01",
+      "time": "17:48:22",
       "total": 0,
-      "balance": 0,
-      "needLogin": true,
+      "balance": 2310,
+      "needLogin": false,
       "steps": {
         "checkIn": {
-          "ok": false,
+          "ok": true,
           "points": 0,
-          "msg": "User token expired"
+          "msg": "今日已登入"
         },
         "share": {
-          "ok": false,
+          "ok": true,
           "points": 0,
-          "msg": "User token expired"
+          "msg": "今日已分享"
         },
         "browse": {
           "ok": true,
           "points": 0,
-          "msg": "User token expired"
+          "msg": "今日次数已用完"
         }
       }
     }
   ],
   "latest": {
     "date": "2026-12-11",
-    "time": "09:55:01",
+    "time": "17:48:22",
     "total": 0,
-    "balance": 0,
-    "needLogin": true,
+    "balance": 2310,
+    "needLogin": false,
     "steps": {
       "checkIn": {
-        "ok": false,
+        "ok": true,
         "points": 0,
-        "msg": "User token expired"
+        "msg": "今日已登入"
       },
       "share": {
-        "ok": false,
+        "ok": true,
         "points": 0,
-        "msg": "User token expired"
+        "msg": "今日已分享"
       },
       "browse": {
         "ok": true,
         "points": 0,
-        "msg": "User token expired"
+        "msg": "今日次数已用完"
       }
     }
   },
-  "tokenExp": 1796947907,
-  "updatedAt": "2026-12-11T01:55:01.823Z"
+  "tokenExp": 1797559682,
+  "updatedAt": "2026-12-11T09:48:22.849Z"
 }

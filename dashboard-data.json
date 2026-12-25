@@ -671,32 +671,56 @@
           "msg": "领取成功"
         }
       }
+    },
+    {
+      "date": "2026-12-25",
+      "time": "09:53:27",
+      "total": 0,
+      "balance": 0,
+      "needLogin": true,
+      "steps": {
+        "checkIn": {
+          "ok": false,
+          "points": 0,
+          "msg": "User token expired"
+        },
+        "share": {
+          "ok": false,
+          "points": 0,
+          "msg": "User token expired"
+        },
+        "browse": {
+          "ok": true,
+          "points": 0,
+          "msg": "User token expired"
+        }
+      }
     }
   ],
   "latest": {
-    "date": "2026-12-24",
-    "time": "09:53:25",
-    "total": 45,
-    "balance": 3075,
-    "needLogin": false,
+    "date": "2026-12-25",
+    "time": "09:53:27",
+    "total": 0,
+    "balance": 0,
+    "needLogin": true,
     "steps": {
       "checkIn": {
-        "ok": true,
-        "points": 5,
-        "msg": "登入成功"
+        "ok": false,
+        "points": 0,
+        "msg": "User token expired"
       },
       "share": {
-        "ok": true,
-        "points": 10,
-        "msg": "分享成功"
+        "ok": false,
+        "points": 0,
+        "msg": "User token expired"
       },
       "browse": {
         "ok": true,
-        "points": 30,
-        "msg": "领取成功"
+        "points": 0,
+        "msg": "User token expired"
       }
     }
   },
   "tokenExp": 1798160505,
-  "updatedAt": "2026-12-24T01:53:25.956Z"
+  "updatedAt": "2026-12-25T01:53:27.301Z"
 }

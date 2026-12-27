@@ -719,11 +719,35 @@
           "msg": "User token expired"
         }
       }
+    },
+    {
+      "date": "2026-12-27",
+      "time": "09:54:49",
+      "total": 0,
+      "balance": 0,
+      "needLogin": true,
+      "steps": {
+        "checkIn": {
+          "ok": false,
+          "points": 0,
+          "msg": "User token expired"
+        },
+        "share": {
+          "ok": false,
+          "points": 0,
+          "msg": "User token expired"
+        },
+        "browse": {
+          "ok": true,
+          "points": 0,
+          "msg": "User token expired"
+        }
+      }
     }
   ],
   "latest": {
-    "date": "2026-12-26",
-    "time": "09:52:46",
+    "date": "2026-12-27",
+    "time": "09:54:49",
     "total": 0,
     "balance": 0,
     "needLogin": true,
@@ -746,5 +770,5 @@
     }
   },
   "tokenExp": 1798160505,
-  "updatedAt": "2026-12-26T01:52:46.617Z"
+  "updatedAt": "2026-12-27T01:54:49.616Z"
 }
